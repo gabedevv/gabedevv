@@ -533,7 +533,7 @@ button:disabled:hover {
     margin-top: 30px;
 }
 
-/* ===== SIDE BUTTONS CONTAINER ===== */
+/* SIDE BUTTONS CONTAINER */
 
 .letter-side-buttons {
     display: flex;
@@ -555,7 +555,7 @@ button:disabled:hover {
     text-align: center;
 }
 
-/* ===== PHOTO ALBUM ===== */
+/* PHOTO ALBUM */
 
 #album {
     position: fixed;
@@ -605,16 +605,12 @@ button:disabled:hover {
     margin-bottom: 16px;
 }
 
-/* 6 PHOTOS PER PAGE - 3 COLUMNS AND 2 ROWS */
-
 .album-grid {
     position: relative;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
 }
-
-/* PHOTO SIZE */
 
 .album-grid img {
     width: 100%;
@@ -650,7 +646,7 @@ button:disabled:hover {
     padding: 9px 22px;
 }
 
-/* ===== OUR SONS MODAL ===== */
+/* OUR SONS MODAL */
 
 #sonsModal {
     position: fixed;
@@ -715,7 +711,7 @@ button:disabled:hover {
     margin-bottom: 4px;
 }
 
-/* ===== FULL-SCREEN FAVORITE VIEW PRESENTATION WITH SIDE LYRICS ===== */
+/* FULL-SCREEN FAVORITE VIEW PRESENTATION WITH SIDE LYRICS */
 
 #favViewModal {
     position: fixed;
@@ -1089,7 +1085,7 @@ button:disabled:hover {
 
     <div class="sons-book">
         <div class="sons-title album-title">Sleeping buddies♡</div>
-        
+
         <div class="sons-content">
             <img id="sonImage" src="" alt="Son photo" onclick="openFullSonPhoto()">
             <div id="sonName" class="sons-name"></div>
@@ -1138,50 +1134,25 @@ button:disabled:hover {
 </div>
 
 <script>
-
 /* INFINITE PIXEL HEARTS */
 
 const heartBackground = document.getElementById("heartBackground");
 
 function createHearts() {
-
     for (let i = 0; i < 65; i++) {
-
         const heart = document.createElement("div");
-
         heart.className = "pixel-heart";
-
         if (Math.random() > 0.5) {
             heart.classList.add("white");
         }
-
         heart.style.left = Math.random() * 100 + "vw";
         heart.style.top = "-50px";
-
-        heart.style.setProperty(
-            "--scale",
-            (Math.random() * 0.8 + 0.4).toFixed(2)
-        );
-
-        heart.style.setProperty(
-            "--duration",
-            (Math.random() * 7 + 6) + "s"
-        );
-
-        heart.style.setProperty(
-            "--delay",
-            (-Math.random() * 15) + "s"
-        );
-
-        heart.style.setProperty(
-            "--opacity",
-            (Math.random() * 0.5 + 0.3).toFixed(2)
-        );
-
+        heart.style.setProperty("--scale", (Math.random() * 0.8 + 0.4).toFixed(2));
+        heart.style.setProperty("--duration", (Math.random() * 7 + 6) + "s");
+        heart.style.setProperty("--delay", (-Math.random() * 15) + "s");
+        heart.style.setProperty("--opacity", (Math.random() * 0.5 + 0.3).toFixed(2));
         heartBackground.appendChild(heart);
-
     }
-
 }
 
 createHearts();
@@ -1199,20 +1170,16 @@ I hope you know you're one of the best things that ever happened to me. I may no
 
 
 I want to grow with you, make more memories with you. No matter what, I hope we keep choosing each other every day. You deserve all the love and happiness in the world and I will do my best to give you that. I am so lucky it's you forever.
- 
+
 - gabe ♡`;
 
 let index = 0;
+let typeWriterStarted = false;
 
 function typeWriter() {
-
     if (index < text.length) {
-
-        document.getElementById("message").textContent +=
-            text.charAt(index);
-
+        document.getElementById("message").textContent += text.charAt(index);
         index++;
-
         setTimeout(typeWriter, 55);
     }
 }
@@ -1223,6 +1190,14 @@ const musicSparks = document.getElementById("sparksMusic");
 const musicAboutYou = document.getElementById("aboutYouMusic");
 const musicComingUpRoses = document.getElementById("bgMusic");
 const favMusic = document.getElementById("favMusic");
+
+const ALL_AUDIOS = [musicSparks, musicAboutYou, musicComingUpRoses, favMusic];
+ALL_AUDIOS.forEach(audio => {
+    audio.addEventListener("error", () => {
+        const src = audio.querySelector("source")?.src || audio.currentSrc;
+        console.error("Audio failed to load:", src, audio.error);
+    });
+});
 
 const TRACK_META = {
     1: {
@@ -1256,7 +1231,6 @@ const TRACK_META = {
 
 const TRACK_KEYS = Object.keys(TRACK_META).map(Number);
 let currentTrack = 1;
-let pausedLetterTrack = null;
 let spotifyLoopEnabled = true;
 let spotifyShuffleEnabled = false;
 
@@ -1268,8 +1242,16 @@ coverImgEl.addEventListener("error", () => {
     }
 });
 
+function getSafeStart(audio, requestedStart) {
+    const start = Math.max(0, requestedStart || 0);
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        return start < audio.duration ? start : 0;
+    }
+    return start;
+}
+
 function getTrackWindow(meta) {
-    const start = meta.start || 0;
+    const start = getSafeStart(meta.audio, meta.start || 0);
     const rawDuration = meta.duration ?? (
         Number.isFinite(meta.audio.duration) && meta.audio.duration > start
             ? meta.audio.duration - start
@@ -1346,24 +1328,22 @@ function pauseAllLetterTracks() {
     musicComingUpRoses.pause();
 }
 
-function getCurrentlyPlayingLetterTrack() {
-    if (!musicSparks.paused) return 1;
-    if (!musicAboutYou.paused) return 2;
-    if (!musicComingUpRoses.paused) return 3;
-    return null;
-}
-
 function setAudioStartTime(audio, startSeconds) {
     const applyTime = () => {
         try {
-            audio.currentTime = startSeconds;
-        } catch (e) {}
+            const safeStart = getSafeStart(audio, startSeconds);
+            if (Math.abs(audio.currentTime - safeStart) > 0.25) {
+                audio.currentTime = safeStart;
+            }
+        } catch (e) {
+            console.warn("Could not set currentTime:", e);
+        }
     };
+
     if (audio.readyState >= 1) {
         applyTime();
     } else {
         audio.addEventListener("loadedmetadata", applyTime, { once: true });
-        applyTime();
     }
 }
 
@@ -1372,7 +1352,7 @@ function playTrack(trackNumber, shouldPlay = true) {
 
     currentTrack = trackNumber;
     const meta = TRACK_META[trackNumber];
-    const { start } = getTrackWindow(meta);
+    const start = getSafeStart(meta.audio, meta.start || 0);
 
     meta.audio.volume = 0.3;
     setAudioStartTime(meta.audio, start);
@@ -1383,13 +1363,11 @@ function playTrack(trackNumber, shouldPlay = true) {
     if (shouldPlay) {
         meta.audio.play()
             .then(() => {
-                if (Math.abs(meta.audio.currentTime - start) > 1.5 && meta.audio.currentTime < start) {
-                    setAudioStartTime(meta.audio, start);
-                }
+                setAudioStartTime(meta.audio, start);
                 updateSpotifyUI();
             })
             .catch(err => {
-                console.error("Music error:", err);
+                console.error("Music error on track", trackNumber, meta.title, err);
                 updateSpotifyUI();
             });
     }
@@ -1406,46 +1384,32 @@ function toggleSpotifyPlay() {
         meta.audio.volume = 0.3;
         meta.audio.play()
             .then(() => updateSpotifyUI())
-            .catch(err => console.error("Music error:", err));
+            .catch(err => {
+                console.error("Play error:", err);
+                updateSpotifyUI();
+            });
     } else {
         meta.audio.pause();
         updateSpotifyUI();
     }
 }
 
-function getAdjacentTrack(step) {
-    const idx = TRACK_KEYS.indexOf(currentTrack);
+function nextSpotifyTrack() {
     if (spotifyShuffleEnabled && TRACK_KEYS.length > 1) {
         const candidates = TRACK_KEYS.filter(k => k !== currentTrack);
-        return candidates[Math.floor(Math.random() * candidates.length)];
+        const randomTrack = candidates[Math.floor(Math.random() * candidates.length)];
+        playTrack(randomTrack, true);
+        return;
     }
-    const nextIdx = (idx + step + TRACK_KEYS.length) % TRACK_KEYS.length;
-    return TRACK_KEYS[nextIdx];
-}
-
-function nextSpotifyTrack() {
-    playTrack(getAdjacentTrack(1), true);
+    const idx = TRACK_KEYS.indexOf(currentTrack);
+    const nextTrack = TRACK_KEYS[(idx + 1) % TRACK_KEYS.length];
+    playTrack(nextTrack, true);
 }
 
 function prevSpotifyTrack() {
-    const meta = TRACK_META[currentTrack];
-    const { start } = getTrackWindow(meta);
-    if (meta.audio.currentTime - start > 3) {
-        setAudioStartTime(meta.audio, start);
-        updateSpotifyProgress();
-    } else {
-        playTrack(getAdjacentTrack(-1), true);
-    }
-}
-
-function toggleSpotifyShuffle() {
-    spotifyShuffleEnabled = !spotifyShuffleEnabled;
-    document.getElementById("spotifyShuffleBtn").classList.toggle("active-mode", spotifyShuffleEnabled);
-}
-
-function toggleSpotifyLoop() {
-    spotifyLoopEnabled = !spotifyLoopEnabled;
-    document.getElementById("spotifyLoopBtn").classList.toggle("active-mode", spotifyLoopEnabled);
+    const idx = TRACK_KEYS.indexOf(currentTrack);
+    const prevTrack = TRACK_KEYS[(idx - 1 + TRACK_KEYS.length) % TRACK_KEYS.length];
+    playTrack(prevTrack, true);
 }
 
 function seekSpotify(event) {
@@ -1458,73 +1422,73 @@ function seekSpotify(event) {
     updateSpotifyProgress();
 }
 
-/* OPEN LETTER */
+function toggleSpotifyLoop() {
+    spotifyLoopEnabled = !spotifyLoopEnabled;
+    document.getElementById("spotifyLoopBtn").classList.toggle("active-mode", spotifyLoopEnabled);
+}
+
+function toggleSpotifyShuffle() {
+    spotifyShuffleEnabled = !spotifyShuffleEnabled;
+    document.getElementById("spotifyShuffleBtn").classList.toggle("active-mode", spotifyShuffleEnabled);
+}
+
+/* INTRO & LETTER CONTROLS */
 
 function openLetter() {
-
     const intro = document.getElementById("intro");
-    const paper = document.getElementById("paper");
-    const sideColumn = document.getElementById("sideColumn");
-
-    playTrack(1, true);
-
     intro.style.opacity = "0";
-
     setTimeout(() => {
-
         intro.style.display = "none";
-
-        paper.style.opacity = "1";
-        sideColumn.style.opacity = "1";
-
-        setTimeout(typeWriter, 1000);
-
-    }, 1000);
-
+        document.getElementById("paper").style.opacity = "1";
+        document.getElementById("sideColumn").style.opacity = "1";
+        if (!typeWriterStarted) {
+            typeWriterStarted = true;
+            typeWriter();
+        }
+        playTrack(currentTrack, true);
+    }, 600);
 }
-
-/* DON'T OPEN */
 
 function dontOpen() {
-
+    document.querySelector("#intro .buttons").style.display = "none";
     document.getElementById("noMessage").style.display = "block";
-
-    document.querySelector(".buttons").style.display = "none";
-
 }
-
-/* GO BACK */
 
 function goBack() {
-
     document.getElementById("noMessage").style.display = "none";
-
-    document.querySelector(".buttons").style.display = "flex";
-
+    document.querySelector("#intro .buttons").style.display = "flex";
 }
 
-/* ===== OUR SONS PHOTO VIEWER ===== */
+/* PHOTO VIEWER */
 
-const SONS_PHOTOS = [
-    { src: "cappy.jpeg", name: "Cappy" },
-    { src: "ice.jpeg", name: "Ice" },
-    { src: "cappy ice.jpeg", name: "Cappy & Ice" }
-];
-
-let currentSonIndex = 0;
-
-function renderSonPage() {
-    const son = SONS_PHOTOS[currentSonIndex];
-    document.getElementById("sonImage").src = son.src;
-    document.getElementById("sonName").textContent = son.name;
-
-    document.getElementById("sonPrevBtn").disabled = currentSonIndex === 0;
-    document.getElementById("sonNextBtn").disabled = currentSonIndex === SONS_PHOTOS.length - 1;
+function openFullPhoto(src) {
+    document.getElementById("fullPhoto").src = src;
+    document.getElementById("photoViewer").classList.add("open");
 }
+
+function closePhotoViewer() {
+    document.getElementById("photoViewer").classList.remove("open");
+}
+
+document.querySelectorAll(".pictures img").forEach(img => {
+    img.style.cursor = "pointer";
+    img.addEventListener("click", () => openFullPhoto(img.src));
+});
+
+/* ALBUM, SONS & FAVORITE VIEW PLACEHOLDERS */
+
+function openAlbum() {
+    document.getElementById("album").classList.add("open");
+}
+
+function closeAlbum() {
+    document.getElementById("album").classList.remove("open");
+}
+
+function prevPage() {}
+function nextPage() {}
 
 function openSons() {
-    currentSonIndex = 0;
-    renderSonPage();
     document.getElementById("sonsModal").classList.add("open");
 }
 
@@ -1532,417 +1496,29 @@ function closeSons() {
     document.getElementById("sonsModal").classList.remove("open");
 }
 
-function nextSonPage() {
-    if (currentSonIndex < SONS_PHOTOS.length - 1) {
-        currentSonIndex++;
-        renderSonPage();
-    }
-}
-
-function prevSonPage() {
-    if (currentSonIndex > 0) {
-        currentSonIndex--;
-        renderSonPage();
-    }
-}
-
+function prevSonPage() {}
+function nextSonPage() {}
 function openFullSonPhoto() {
-    const viewer = document.getElementById("photoViewer");
-    const fullPhoto = document.getElementById("fullPhoto");
-    fullPhoto.src = SONS_PHOTOS[currentSonIndex].src;
-    viewer.classList.add("open");
-}
-
-/* ===== MY FAVORITE VIEW SLIDESHOW WITH AUDIO-SYNCED SIDE LYRICS ===== */
-
-const FAV_VIEW_PHOTOS = [
-    "IMG_6427.jpeg",
-    "IMG_6429.jpeg",
-    "IMG_7236.jpeg",
-    "IMG_7237.jpeg",
-    "IMG_8770.jpeg",
-    "IMG_8780.jpeg",
-    "IMG_8781.jpeg",
-    "IMG_8885.jpeg",
-    "IMG_9638.jpeg",
-    "KAPI_SF2603240958118024900.jpeg",
-    "IMG_5402.jpeg",
-    "KAPI_SF2606301518123594388.jpeg",
-    "IMG_5404.jpeg",
-    "KAPI_SF2606301518141706153.jpeg",
-    "KAPI_SF2606301518112337706.jpeg",
-    "IMG_5408.jpeg",
-    "IMG_5403.jpeg",
-    "IMG_6881.jpeg",
-    "IMG_5073.jpeg",
-    "KAPI_SF2609190907243449467.jpeg"
-];
-
-/* Adjust `time` (in seconds) per line if needed to match your exact audio track */
-const FAV_LYRICS = [
-    { time: 0, text: "Those innocent eyes" },
-    { time: 4, text: "That smile on your face" },
-    { time: 8, text: "Makes it easy to trust you" },
-    { time: 13, text: "If they only knew" },
-    { time: 17, text: "The girl with the tattoo" },
-    { time: 21, text: "Like I do" },
-    { time: 25, text: "Doing what you're doing" },
-    { time: 29, text: "Just to get to where you're going" },
-    { time: 33, text: "Yeah, I see you baby" },
-    { time: 37, text: "Just don't lose yourself along the way" },
-    { time: 41, text: "No, no" },
-    { time: 44, text: "'Cause you're doing what you're doing" },
-    { time: 48, text: "Just to get to where you're going" },
-    { time: 52, text: "And I see it baby" },
-    { time: 56, text: "And too many others gon' ask" },
-    { time: 60, text: "To say I do" },
-    { time: 64, text: "But I knew" },
-    { time: 68, text: "The girl with the tattoo" },
-    { time: 72, text: "Yeah" },
-    { time: 75, text: "Oh yeah, I knew" },
-    { time: 79, text: "The girl with the tattoo" },
-    { time: 83, text: "I used to know" }
-];
-
-let favIndex = 0;
-let favTimer = null;
-let isFavPlaying = true;
-let activeLyricIdx = -1;
-
-function renderLyricsList() {
-    const container = document.getElementById("favLyricsLines");
-    container.innerHTML = "";
-    FAV_LYRICS.forEach((item, idx) => {
-        const div = document.createElement("div");
-        div.className = "lyric-line";
-        div.id = `lyric-${idx}`;
-        div.textContent = item.text;
-        div.addEventListener("click", () => {
-            favMusic.currentTime = item.time;
-            syncLyricsWithAudio();
-            if (isFavPlaying) {
-                favMusic.play().catch(err => console.error("Fav music error:", err));
-            }
-        });
-        container.appendChild(div);
-    });
-}
-
-function setActiveLyric(idx) {
-    if (idx === activeLyricIdx || idx < 0 || idx >= FAV_LYRICS.length) return;
-    activeLyricIdx = idx;
-
-    document.querySelectorAll(".lyric-line").forEach((el, i) => {
-        el.classList.toggle("active", i === idx);
-    });
-
-    const activeEl = document.getElementById(`lyric-${idx}`);
-    if (activeEl) {
-        activeEl.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-}
-
-function syncLyricsWithAudio() {
-    if (!FAV_LYRICS.length) return;
-    const currentTime = favMusic.currentTime || 0;
-    let currentIdx = 0;
-
-    for (let i = 0; i < FAV_LYRICS.length; i++) {
-        if (currentTime >= FAV_LYRICS[i].time) {
-            currentIdx = i;
-        } else {
-            break;
-        }
-    }
-
-    setActiveLyric(currentIdx);
-}
-
-favMusic.addEventListener("timeupdate", () => {
-    if (document.getElementById("favViewModal").classList.contains("open")) {
-        syncLyricsWithAudio();
-    }
-});
-
-favMusic.addEventListener("ended", () => {
-    if (document.getElementById("favViewModal").classList.contains("open")) {
-        isFavPlaying = false;
-        stopFavTimer();
-        document.getElementById("favPauseBtn").textContent = "Play";
-    }
-});
-
-function showFavSlide(index) {
-    const img = document.getElementById("favSlideImg");
-    img.style.opacity = "0";
-    setTimeout(() => {
-        img.src = FAV_VIEW_PHOTOS[index];
-        img.style.opacity = "1";
-    }, 250);
-}
-
-function startFavTimer() {
-    stopFavTimer();
-    favTimer = setInterval(() => {
-        nextFavSlide();
-    }, 5000);
-}
-
-function stopFavTimer() {
-    if (favTimer) {
-        clearInterval(favTimer);
-        favTimer = null;
-    }
+    const src = document.getElementById("sonImage").getAttribute("src");
+    if (src) openFullPhoto(src);
 }
 
 function openFavView() {
-    if (!document.getElementById("favLyricsLines").children.length) {
-        renderLyricsList();
-    }
-
-    pausedLetterTrack = getCurrentlyPlayingLetterTrack();
     pauseAllLetterTracks();
     updateSpotifyUI();
-
-    activeLyricIdx = -1;
-    favMusic.volume = 0.35;
-    favMusic.currentTime = 0;
-    favMusic.play().catch(err => console.error("Fav music error:", err));
-
-    favIndex = 0;
-    isFavPlaying = true;
-    document.getElementById("favPauseBtn").textContent = "Pause";
-    showFavSlide(favIndex);
-    setActiveLyric(0);
     document.getElementById("favViewModal").classList.add("open");
-    startFavTimer();
+    favMusic.volume = 0.3;
+    favMusic.play().catch(err => console.error("Fav music error:", err));
 }
 
 function closeFavView() {
-    stopFavTimer();
     favMusic.pause();
     document.getElementById("favViewModal").classList.remove("open");
-
-    if (pausedLetterTrack && TRACK_META[pausedLetterTrack]) {
-        currentTrack = pausedLetterTrack;
-        const meta = TRACK_META[pausedLetterTrack];
-        meta.audio.volume = 0.3;
-        meta.audio.play().then(() => updateSpotifyUI()).catch(err => console.error("Music error:", err));
-    }
-    pausedLetterTrack = null;
 }
 
-function nextFavSlide() {
-    favIndex = (favIndex + 1) % FAV_VIEW_PHOTOS.length;
-    showFavSlide(favIndex);
-    if (isFavPlaying) startFavTimer();
-}
-
-function prevFavSlide() {
-    favIndex = (favIndex - 1 + FAV_VIEW_PHOTOS.length) % FAV_VIEW_PHOTOS.length;
-    showFavSlide(favIndex);
-    if (isFavPlaying) startFavTimer();
-}
-
-function toggleFavSlideshow() {
-    const btn = document.getElementById("favPauseBtn");
-    if (isFavPlaying) {
-        stopFavTimer();
-        favMusic.pause();
-        isFavPlaying = false;
-        btn.textContent = "Play";
-    } else {
-        isFavPlaying = true;
-        btn.textContent = "Pause";
-        if (favMusic.ended) {
-            favMusic.currentTime = 0;
-        }
-        favMusic.play().catch(err => console.error("Fav music error:", err));
-        startFavTimer();
-    }
-}
-
-/* ===== PHOTO ALBUM ===== */
-
-const ALL_PHOTOS = [
-    "att.DHZSQPAzJRSKFiwBeaYdqJKxlxlI7PKXi-WUAL38QKM.jpeg",
-    "att.wRm2M6qyr8QzfPCxTWGgdWTdJ4Mr0UeuRGhi9QGnzIc.jpeg",
-    "IMG_1639.jpeg",
-    "IMG_2230.jpeg",
-    "IMG_2488.jpeg",
-    "IMG_2910 (1).jpeg",
-    "IMG_4434.jpeg",
-    "IMG_5744.jpeg",
-    "IMG_5755.jpeg",
-    "IMG_6393.jpeg",
-    "IMG_6407.jpeg",
-    "IMG_6582.jpeg",
-    "IMG_6723.jpeg",
-    "IMG_6778.jpeg",
-    "IMG_6958.jpeg",
-    "KAPI_SF2604131303305987809.jpeg",
-    "KAPI_SF2604201051011084813.jpeg",
-    "KAPI_SF2606301506241624964.jpeg",
-    "KAPI_SF2609011134141282701.png",
-    "KAPI_SF2609190907243449467.jpeg",
-    "KAPI_SF2609190909193141839.jpeg",
-    "KAPI_SF2609190912107602283.jpeg",
-    "KAPI_SF2609241313218566031.png",
-    "KAPI_SF2609241313218978740.jpeg",
-    "KAPI_SF2609241313219313156.jpeg",
-    "KAPI_SF2610011042472239686.jpeg",
-    "KAPI_SF2610011517055284724.jpeg",
-    "temp_image_058106E0-371C-43B6-9A9C-1CC9188C4C64.jpeg"
-];
-
-const PHOTOS_PER_PAGE = 6;
-const TOTAL_PAGES = 5;
-
-let albumPages = [];
-let currentPage = 0;
-
-function shuffle(array) {
-    const copy = array.slice();
-    for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
-}
-
-function buildAlbumPages() {
-    let pool = shuffle(ALL_PHOTOS);
-    while (pool.length < PHOTOS_PER_PAGE * TOTAL_PAGES) {
-        const extra = shuffle(ALL_PHOTOS).filter(file => !pool.includes(file));
-        if (extra.length === 0) break;
-        pool = pool.concat(extra);
-    }
-    pool = pool.slice(0, PHOTOS_PER_PAGE * TOTAL_PAGES);
-    albumPages = [];
-    for (let p = 0; p < TOTAL_PAGES; p++) {
-        albumPages.push(pool.slice(p * PHOTOS_PER_PAGE, (p + 1) * PHOTOS_PER_PAGE));
-    }
-}
-
-function showError(msg) {
-    let bar = document.getElementById("errorBar");
-    if (!bar) {
-        bar = document.createElement("div");
-        bar.id = "errorBar";
-        bar.style.cssText =
-            "position:fixed;top:0;left:0;right:0;z-index:99;" +
-            "background:#c66d8d;color:#fff;font-size:12px;" +
-            "padding:10px 14px;font-family:monospace;white-space:pre-wrap;";
-        document.body.appendChild(bar);
-    }
-    bar.textContent = "Album error: " + msg;
-}
-
-function renderPage() {
-    const grid = document.getElementById("albumGrid");
-    if (!grid) {
-        showError("albumGrid not found in the HTML");
-        return;
-    }
-    grid.innerHTML = "";
-    albumPages[currentPage].forEach(file => {
-        const img = document.createElement("img");
-        img.src = file;
-        img.alt = "Our photo";
-        img.loading = "lazy";
-        img.onerror = () => {
-            img.style.opacity = "0.35";
-        };
-        grid.appendChild(img);
-    });
-    document.getElementById("prevBtn").disabled = currentPage === 0;
-    document.getElementById("nextBtn").disabled = currentPage === TOTAL_PAGES - 1;
-}
-
-function openAlbum() {
-    try {
-        if (albumPages.length === 0) {
-            buildAlbumPages();
-        }
-        currentPage = 0;
-        renderPage();
-        document.getElementById("album").classList.add("open");
-    } catch (err) {
-        showError(err.message);
-    }
-}
-
-function closeAlbum() {
-    document.getElementById("album").classList.remove("open");
-    closePhotoViewer();
-}
-
-const albumGrid = document.getElementById("albumGrid");
-albumGrid.addEventListener("click", function(e) {
-    if (e.target.tagName === "IMG") {
-        const viewer = document.getElementById("photoViewer");
-        const fullPhoto = document.getElementById("fullPhoto");
-        fullPhoto.src = e.target.src;
-        viewer.classList.add("open");
-    }
-});
-
-function closePhotoViewer() {
-    document.getElementById("photoViewer").classList.remove("open");
-}
-
-function nextPage() {
-    if (currentPage < TOTAL_PAGES - 1) {
-        currentPage++;
-        renderPage();
-        document.querySelector(".album-book").scrollTop = 0;
-    }
-}
-
-function prevPage() {
-    if (currentPage > 0) {
-        currentPage--;
-        renderPage();
-        document.querySelector(".album-book").scrollTop = 0;
-    }
-}
-
-/* KEYBOARD CONTROLS */
-
-document.addEventListener("keydown", function (e) {
-
-    const albumOpen = document.getElementById("album").classList.contains("open");
-    const sonsOpen = document.getElementById("sonsModal").classList.contains("open");
-    const favOpen = document.getElementById("favViewModal").classList.contains("open");
-
-    if (albumOpen) {
-        if (e.key === "ArrowRight") nextPage();
-        if (e.key === "ArrowLeft") prevPage();
-    }
-
-    if (sonsOpen) {
-        if (e.key === "ArrowRight") nextSonPage();
-        if (e.key === "ArrowLeft") prevSonPage();
-    }
-
-    if (favOpen) {
-        if (e.key === "ArrowRight") nextFavSlide();
-        if (e.key === "ArrowLeft") prevFavSlide();
-        if (e.key === " ") {
-            e.preventDefault();
-            toggleFavSlideshow();
-        }
-    }
-
-    if (e.key === "Escape") {
-        closePhotoViewer();
-        closeAlbum();
-        closeSons();
-        closeFavView();
-    }
-
-});
-
+function prevFavSlide() {}
+function nextFavSlide() {}
+function toggleFavSlideshow() {}
 </script>
 
 </body>
