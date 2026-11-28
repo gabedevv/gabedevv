@@ -965,7 +965,7 @@ button:disabled:hover {
     <source src="Sparks.mp3" type="audio/mpeg">
 </audio>
 <audio id="aboutYouMusic" preload="auto">
-    <source src="About You.mp3" type="audio/mpeg">
+    <source src="About You.mp3.mp3" type="audio/mpeg">
 </audio>
 <audio id="bgMusic" preload="auto">
     <source src="coming-up-roses.mp3" type="audio/mpeg">
@@ -978,7 +978,7 @@ button:disabled:hover {
 
 <div id="intro">
 
-    <h1> Digital Journal ♡</h1>
+    <h1> Digital Journal </h1>
     <p>My favorite person</p>
 
     <div class="buttons">
@@ -1215,7 +1215,7 @@ const TRACK_META = {
         artist: "The 1975 ♡",
         cover: "about you cover.jpg",
         fallbackCover: "IMG_6492.jpeg",
-        start: 77,
+        start: 0,
         duration: null
     },
     3: {
@@ -1329,6 +1329,15 @@ function pauseAllLetterTracks() {
 }
 
 function setAudioStartTime(audio, startSeconds) {
+    if (!startSeconds || startSeconds <= 0) {
+        try {
+            if (audio.readyState >= 1) {
+                audio.currentTime = 0;
+            }
+        } catch (e) {}
+        return;
+    }
+
     const applyTime = () => {
         try {
             const safeStart = getSafeStart(audio, startSeconds);
