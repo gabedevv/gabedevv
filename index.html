@@ -4,13 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gabe Oms ♡</title>
-
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
     background: #fff7f5;
@@ -22,15 +17,7 @@ body {
     font-family: "Courier New", monospace;
 }
 
-/* ANIMATED PIXEL HEART BACKGROUND */
-
-#heartBackground {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 0;
-}
+#heartBackground { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
 
 .pixel-heart {
     position: absolute;
@@ -38,27 +25,13 @@ body {
     height: 6px;
     background: #f4a5bd;
     box-shadow:
-        6px 0 #f4a5bd,
-        18px 0 #f4a5bd,
-        24px 0 #f4a5bd,
-        0 6px #f4a5bd,
-        6px 6px #f4a5bd,
-        12px 6px #f4a5bd,
-        18px 6px #f4a5bd,
-        24px 6px #f4a5bd,
-        30px 6px #f4a5bd,
-        0 12px #f4a5bd,
-        6px 12px #f4a5bd,
-        12px 12px #f4a5bd,
-        18px 12px #f4a5bd,
-        24px 12px #f4a5bd,
-        30px 12px #f4a5bd,
-        6px 18px #f4a5bd,
-        12px 18px #f4a5bd,
-        18px 18px #f4a5bd,
-        24px 18px #f4a5bd,
-        12px 24px #f4a5bd,
-        18px 24px #f4a5bd;
+        6px 0 #f4a5bd, 18px 0 #f4a5bd, 24px 0 #f4a5bd,
+        0 6px #f4a5bd, 6px 6px #f4a5bd, 12px 6px #f4a5bd,
+        18px 6px #f4a5bd, 24px 6px #f4a5bd, 30px 6px #f4a5bd,
+        0 12px #f4a5bd, 6px 12px #f4a5bd, 12px 12px #f4a5bd,
+        18px 12px #f4a5bd, 24px 12px #f4a5bd, 30px 12px #f4a5bd,
+        6px 18px #f4a5bd, 12px 18px #f4a5bd, 18px 18px #f4a5bd,
+        24px 18px #f4a5bd, 12px 24px #f4a5bd, 18px 24px #f4a5bd;
     transform: scale(var(--scale));
     opacity: 0;
     animation: heartFall var(--duration) linear infinite;
@@ -68,47 +41,21 @@ body {
 .pixel-heart.white {
     background: #fff;
     box-shadow:
-        6px 0 #fff,
-        18px 0 #fff,
-        24px 0 #fff,
-        0 6px #fff,
-        6px 6px #fff,
-        12px 6px #fff,
-        18px 6px #fff,
-        24px 6px #fff,
-        30px 6px #fff,
-        0 12px #fff,
-        6px 12px #fff,
-        12px 12px #fff,
-        18px 12px #fff,
-        24px 12px #fff,
-        30px 12px #fff,
-        6px 18px #fff,
-        12px 18px #fff,
-        18px 18px #fff,
-        24px 18px #fff,
-        12px 24px #fff,
-        18px 24px #fff;
+        6px 0 #fff, 18px 0 #fff, 24px 0 #fff,
+        0 6px #fff, 6px 6px #fff, 12px 6px #fff,
+        18px 6px #fff, 24px 6px #fff, 30px 6px #fff,
+        0 12px #fff, 6px 12px #fff, 12px 12px #fff,
+        18px 12px #fff, 24px 12px #fff, 30px 12px #fff,
+        6px 18px #fff, 12px 18px #fff, 18px 18px #fff,
+        24px 18px #fff, 12px 24px #fff, 18px 24px #fff;
 }
 
 @keyframes heartFall {
-    0% {
-        transform: translateY(-100px) scale(var(--scale)) rotate(0deg);
-        opacity: 0;
-    }
-    10% {
-        opacity: var(--opacity);
-    }
-    90% {
-        opacity: var(--opacity);
-    }
-    100% {
-        transform: translateY(110vh) scale(var(--scale)) rotate(30deg);
-        opacity: 0;
-    }
+    0% { transform: translateY(-100px) scale(var(--scale)) rotate(0deg); opacity: 0; }
+    10% { opacity: var(--opacity); }
+    90% { opacity: var(--opacity); }
+    100% { transform: translateY(110vh) scale(var(--scale)) rotate(30deg); opacity: 0; }
 }
-
-/* INTRO */
 
 #intro {
     position: fixed;
@@ -125,22 +72,10 @@ body {
     transition: opacity 1s ease;
 }
 
-#intro h1 {
-    font-size: 25px;
-    font-weight: normal;
-    margin-bottom: 15px;
-}
-
-#intro p {
-    color: #bd8999;
-    font-size: 13px;
-    margin-bottom: 35px;
-}
-
-.buttons {
-    display: flex;
-    gap: 15px;
-}
+#intro h1 { font-size: 25px; font-weight: normal; margin-bottom: 15px; }
+#intro p { color: #bd8999; font-size: 13px; margin-bottom: 35px; }
+.buttons { display: flex; gap: 15px; }
+.intro-message-link { margin-top: 28px; color: #964963; font-size: 13px; text-underline-offset: 4px; }
 
 button {
     padding: 12px 28px;
@@ -152,22 +87,9 @@ button {
     transition: 0.3s;
 }
 
-button:hover {
-    background: #e9a1b9;
-    color: white;
-}
-
-button:disabled {
-    opacity: 0.4;
-    cursor: default;
-}
-
-button:disabled:hover {
-    background: #fff0f4;
-    color: #c66d8d;
-}
-
-/* MODERN PIXELIZED SIDE BUTTONS */
+button:hover { background: #e9a1b9; color: white; }
+button:disabled { opacity: 0.4; cursor: default; }
+button:disabled:hover { background: #fff0f4; color: #c66d8d; }
 
 .pixel-modern-btn {
     position: relative;
@@ -175,10 +97,7 @@ button:disabled:hover {
     color: #b8587b;
     border: 3px solid #e48ca9;
     border-radius: 2px;
-    box-shadow:
-        4px 4px 0 #d97b9c,
-        0 8px 18px rgba(215, 125, 157, 0.22),
-        inset 0 2px 0 rgba(255, 255, 255, 0.85);
+    box-shadow: 4px 4px 0 #d97b9c, 0 8px 18px rgba(215, 125, 157, 0.22), inset 0 2px 0 rgba(255, 255, 255, 0.85);
     font-family: "Courier New", monospace;
     font-weight: bold;
     letter-spacing: 0.5px;
@@ -199,20 +118,13 @@ button:disabled:hover {
     color: #ffffff;
     border-color: #c96285;
     transform: translate(-2px, -2px);
-    box-shadow:
-        6px 6px 0 #c76285,
-        0 12px 22px rgba(201, 98, 133, 0.3),
-        inset 0 2px 0 rgba(255, 255, 255, 0.5);
+    box-shadow: 6px 6px 0 #c76285, 0 12px 22px rgba(201, 98, 133, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.5);
 }
 
 .pixel-modern-btn:active {
     transform: translate(3px, 3px);
-    box-shadow:
-        1px 1px 0 #c76285,
-        0 3px 8px rgba(201, 98, 133, 0.2);
+    box-shadow: 1px 1px 0 #c76285, 0 3px 8px rgba(201, 98, 133, 0.2);
 }
-
-/* LETTER STAGE & SIDE PANELS */
 
 .letter-stage {
     position: relative;
@@ -236,8 +148,6 @@ button:disabled:hover {
     z-index: 5;
 }
 
-/* PIXELATED SPOTIFY NOW PLAYING CARD */
-
 .spotify-card {
     position: relative;
     width: 100%;
@@ -245,9 +155,7 @@ button:disabled:hover {
     border: 3px solid #23151a;
     border-radius: 2px;
     padding: 13px 13px 15px;
-    box-shadow:
-        4px 4px 0 #e39ab2,
-        8px 8px 0 #23151a;
+    box-shadow: 4px 4px 0 #e39ab2, 8px 8px 0 #23151a;
     color: #23151a;
     font-family: "Courier New", monospace;
     image-rendering: pixelated;
@@ -275,12 +183,7 @@ button:disabled:hover {
     background: #ffeef3;
 }
 
-.spotify-cover-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
+.spotify-cover-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .spotify-track-title {
     position: relative;
@@ -321,13 +224,7 @@ button:disabled:hover {
 .spotify-progress-fill {
     height: 100%;
     width: 0%;
-    background: repeating-linear-gradient(
-        90deg,
-        #e47c9f 0px,
-        #e47c9f 6px,
-        #c95b80 6px,
-        #c95b80 8px
-    );
+    background: repeating-linear-gradient(90deg, #e47c9f 0px, #e47c9f 6px, #c95b80 6px, #c95b80 8px);
     border-radius: 0;
     position: relative;
     transition: width 0.12s steps(8);
@@ -380,16 +277,8 @@ button:disabled:hover {
     box-shadow: 3px 3px 0 #23151a;
 }
 
-.spotify-icon-btn:active {
-    transform: translate(2px, 2px);
-    box-shadow: 0 0 0 #23151a;
-}
-
-.spotify-icon-btn.active-mode {
-    color: #ffffff;
-    background: #d77294;
-    border-color: #23151a;
-}
+.spotify-icon-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 #23151a; }
+.spotify-icon-btn.active-mode { color: #ffffff; background: #d77294; border-color: #23151a; }
 
 .spotify-play-btn {
     width: 36px;
@@ -417,12 +306,7 @@ button:disabled:hover {
     box-shadow: 4px 4px 0 #23151a;
 }
 
-.spotify-play-btn:active {
-    transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0 #23151a;
-}
-
-/* LETTER PAPER */
+.spotify-play-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #23151a; }
 
 .paper {
     position: relative;
@@ -441,7 +325,7 @@ button:disabled:hover {
     scrollbar-color: #e9a1b9 #fff0f4;
 }
 
-.paper::before {
+.paper::before, .album-book::before, .sons-book::before {
     content: "";
     position: absolute;
     inset: 7px;
@@ -459,15 +343,7 @@ button:disabled:hover {
     justify-content: space-between;
 }
 
-.holes span {
-    width: 13px;
-    height: 13px;
-    background: #fff0f4;
-    border-radius: 50%;
-    border: 1px solid #edb4c5;
-}
-
-/* PICTURES */
+.holes span { width: 13px; height: 13px; background: #fff0f4; border-radius: 50%; border: 1px solid #edb4c5; }
 
 .pictures {
     display: grid;
@@ -478,17 +354,14 @@ button:disabled:hover {
     z-index: 1;
 }
 
-.pictures img {
+.pictures img, .album-grid img {
     width: 100%;
     height: 190px;
     object-fit: cover;
     border: 6px solid #f2a5bd;
     outline: 3px solid #e989a9;
     outline-offset: 2px;
-    box-shadow:
-        0 3px 0 #d77d9d,
-        3px 3px 0 #d77d9d,
-        0 5px 12px #e8c1cd;
+    box-shadow: 0 3px 0 #d77d9d, 3px 3px 0 #d77d9d, 0 5px 12px #e8c1cd;
     border-radius: 0;
 }
 
@@ -503,8 +376,6 @@ button:disabled:hover {
     z-index: 1;
 }
 
-/* MESSAGE */
-
 #message {
     font-size: 12px;
     line-height: 1.9;
@@ -515,35 +386,11 @@ button:disabled:hover {
     z-index: 1;
 }
 
-.signature {
-    text-align: right;
-    margin-top: 20px;
-    font-size: 23px;
-    color: #df91ad;
-    position: relative;
-    z-index: 1;
-}
+.signature { text-align: right; margin-top: 20px; font-size: 23px; color: #df91ad; position: relative; z-index: 1; }
+#noMessage { display: none; color: #bd8999; text-align: center; font-size: 14px; line-height: 2; margin-top: 30px; }
 
-#noMessage {
-    display: none;
-    color: #bd8999;
-    text-align: center;
-    font-size: 14px;
-    line-height: 2;
-    margin-top: 30px;
-}
-
-/* SIDE BUTTONS CONTAINER */
-
-.letter-side-buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    width: 100%;
-    z-index: 5;
-}
-
-.album-btn, .sons-btn, .fav-view-btn {
+.letter-side-buttons { display: flex; flex-direction: column; gap: 12px; width: 100%; z-index: 5; }
+.album-btn, .sons-btn, .fav-view-btn, .side-message-link {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -554,10 +401,9 @@ button:disabled:hover {
     line-height: 1.4;
     text-align: center;
 }
+.side-message-link { text-decoration: none; }
 
-/* PHOTO ALBUM */
-
-#album {
+#album, #sonsModal {
     position: fixed;
     inset: 0;
     z-index: 50;
@@ -571,9 +417,8 @@ button:disabled:hover {
     backdrop-filter: blur(3px);
 }
 
-#album.open {
-    display: flex;
-}
+#sonsModal { z-index: 60; }
+#album.open, #sonsModal.open { display: flex; }
 
 .album-book {
     position: relative;
@@ -588,83 +433,12 @@ button:disabled:hover {
     scrollbar-color: #e9a1b9 #fff0f4;
 }
 
-.album-book::before {
-    content: "";
-    position: absolute;
-    inset: 7px;
-    border: 2px dashed #f1bfd0;
-    pointer-events: none;
-}
-
-.album-title {
-    position: relative;
-    text-align: center;
-    font-size: 12px;
-    letter-spacing: 2px;
-    color: #c77d98;
-    margin-bottom: 16px;
-}
-
-.album-grid {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-}
-
-.album-grid img {
-    width: 100%;
-    height: 190px;
-    object-fit: cover;
-    border: 6px solid #f2a5bd;
-    outline: 3px solid #e989a9;
-    outline-offset: 2px;
-    box-shadow:
-        0 3px 0 #d77d9d,
-        3px 3px 0 #d77d9d,
-        0 5px 12px #e8c1cd;
-    border-radius: 0;
-    cursor: pointer;
-}
-
-.album-nav {
-    position: relative;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 18px;
-    gap: 10px;
-}
-
-.album-nav button {
-    padding: 9px 16px;
-    font-size: 12px;
-}
-
-.album-close {
-    font-size: 12px;
-    padding: 9px 22px;
-}
-
-/* OUR FAMILY (CAPPY & ICE) MODAL */
-
-#sonsModal {
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 14px;
-    padding: 18px;
-    background: rgba(255, 240, 245, 0.94);
-    backdrop-filter: blur(3px);
-}
-
-#sonsModal.open {
-    display: flex;
-}
+.album-title { position: relative; text-align: center; font-size: 12px; letter-spacing: 2px; color: #c77d98; margin-bottom: 16px; }
+.album-grid { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.album-grid img { cursor: pointer; }
+.album-nav { position: relative; display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 10px; }
+.album-nav button { padding: 9px 16px; font-size: 12px; }
+.album-close { font-size: 12px; padding: 9px 22px; }
 
 .sons-book {
     position: relative;
@@ -676,19 +450,7 @@ button:disabled:hover {
     text-align: center;
 }
 
-.sons-book::before {
-    content: "";
-    position: absolute;
-    inset: 7px;
-    border: 2px dashed #f1bfd0;
-    pointer-events: none;
-}
-
-.sons-content {
-    position: relative;
-    z-index: 1;
-}
-
+.sons-content { position: relative; z-index: 1; }
 .sons-content img {
     width: 100%;
     height: 260px;
@@ -696,22 +458,11 @@ button:disabled:hover {
     border: 6px solid #f2a5bd;
     outline: 3px solid #e989a9;
     outline-offset: 2px;
-    box-shadow:
-        0 3px 0 #d77d9d,
-        3px 3px 0 #d77d9d,
-        0 5px 12px #e8c1cd;
+    box-shadow: 0 3px 0 #d77d9d, 3px 3px 0 #d77d9d, 0 5px 12px #e8c1cd;
     margin-bottom: 14px;
     cursor: pointer;
 }
-
-.sons-name {
-    font-size: 13px;
-    letter-spacing: 1px;
-    color: #c77d98;
-    margin-bottom: 4px;
-}
-
-/* FULL-SCREEN FAVORITE VIEW PRESENTATION WITH SIDE LYRICS */
+.sons-name { font-size: 13px; letter-spacing: 1px; color: #c77d98; margin-bottom: 4px; }
 
 #favViewModal {
     position: fixed;
@@ -725,10 +476,7 @@ button:disabled:hover {
     align-items: center;
     padding: 20px;
 }
-
-#favViewModal.open {
-    display: flex;
-}
+#favViewModal.open { display: flex; }
 
 .fav-layout {
     display: flex;
@@ -759,10 +507,7 @@ button:disabled:hover {
     border: 6px solid #f2a5bd;
     outline: 3px solid #e989a9;
     outline-offset: 2px;
-    box-shadow:
-        0 3px 0 #d77d9d,
-        3px 3px 0 #d77d9d,
-        0 8px 25px #e8b5c4;
+    box-shadow: 0 3px 0 #d77d9d, 3px 3px 0 #d77d9d, 0 8px 25px #e8b5c4;
     transition: opacity 0.5s ease-in-out;
     cursor: pointer;
 }
@@ -781,13 +526,7 @@ button:disabled:hover {
     scrollbar-color: #e9a1b9 #fff0f4;
 }
 
-.fav-lyrics-panel::before {
-    content: "";
-    position: absolute;
-    inset: 6px;
-    border: 2px dashed #f1bfd0;
-    pointer-events: none;
-}
+.fav-lyrics-panel::before { content: ""; position: absolute; inset: 6px; border: 2px dashed #f1bfd0; pointer-events: none; }
 
 .fav-lyrics-header {
     position: relative;
@@ -801,13 +540,7 @@ button:disabled:hover {
     border-bottom: 1px dashed #f1bfd0;
 }
 
-.fav-lyrics-lines {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
+.fav-lyrics-lines { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 8px; }
 
 .lyric-line {
     font-size: 12px;
@@ -818,35 +551,42 @@ button:disabled:hover {
     border-radius: 6px;
     cursor: pointer;
 }
+.lyric-line:hover { color: #c66d8d; }
+.lyric-line.active { color: #704c59; font-weight: bold; background: #fff0f4; transform: translateX(4px); }
 
-.lyric-line:hover {
-    color: #c66d8d;
+.spotify-lyrics-panel {
+    position: relative;
+    z-index: 3;
+    margin-top: 14px;
+    max-height: 190px;
+    overflow-y: auto;
+    padding: 12px 10px;
+    background: #fffafa;
+    border: 2px solid #f3b3c7;
+    box-shadow: 0 0 12px rgba(232, 181, 196, 0.7);
+    scrollbar-width: thin;
+    scrollbar-color: #e9a1b9 #fff0f4;
+}
+.spotify-lyrics-panel::before { content: ""; position: absolute; inset: 4px; border: 1px dashed #f1bfd0; pointer-events: none; }
+
+.spotify-lyrics-header {
+    position: relative;
+    z-index: 1;
+    color: #c77d98;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding-bottom: 7px;
+    margin-bottom: 8px;
+    border-bottom: 1px dashed #f1bfd0;
 }
 
-.lyric-line.active {
-    color: #704c59;
-    font-weight: bold;
-    background: #fff0f4;
-    transform: translateX(4px);
-}
+.spotify-lyrics-lines { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 5px; }
+.spotify-lyrics-lines .lyric-line { font-size: 10px; line-height: 1.45; padding: 3px 6px; }
+.spotify-lyrics-lines .lyric-line.active { transform: translateX(2px); }
 
-.fav-controls {
-    display: flex;
-    gap: 15px;
-    margin-top: 18px;
-    z-index: 2;
-}
-
-.fav-close-btn {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    font-size: 14px;
-    padding: 8px 16px;
-    z-index: 2;
-}
-
-/* FULL-SCREEN PHOTO VIEWER */
+.fav-controls { display: flex; gap: 15px; margin-top: 18px; z-index: 2; }
+.fav-close-btn { position: absolute; top: 20px; right: 20px; font-size: 14px; padding: 8px 16px; z-index: 2; }
 
 #photoViewer {
     position: fixed;
@@ -858,10 +598,7 @@ button:disabled:hover {
     align-items: center;
     padding: 20px;
 }
-
-#photoViewer.open {
-    display: flex;
-}
+#photoViewer.open { display: flex; }
 
 #fullPhoto {
     max-width: 95vw;
@@ -885,83 +622,50 @@ button:disabled:hover {
     z-index: 1;
 }
 
-/* RESPONSIVE & MOBILE */
-
 @media (max-width: 820px) {
-    body {
-        overflow-y: auto;
-        padding: 20px 0;
-    }
-
-    .letter-stage {
-        flex-direction: column;
-        gap: 18px;
-        max-height: none;
-    }
-
-    .paper {
-        max-height: 68vh;
-    }
-
-    .side-column {
-        width: min(92vw, 480px);
-        gap: 14px;
-    }
+    body { overflow-y: auto; padding: 20px 0; }
+    .letter-stage { flex-direction: column; gap: 18px; max-height: none; }
+    .paper { max-height: 68vh; }
+    .side-column { width: min(92vw, 480px); gap: 14px; }
 }
 
 @media (max-width: 768px) {
-    .fav-layout {
-        flex-direction: column;
-        gap: 14px;
-        max-height: 78vh;
-    }
-
-    #favSlideImg {
-        max-height: 40vh;
-    }
-
-    .fav-lyrics-panel {
-        max-height: 28vh;
-        padding: 14px;
-    }
+    .fav-layout { flex-direction: column; gap: 14px; max-height: 78vh; }
+    #favSlideImg { max-height: 40vh; }
+    .fav-lyrics-panel { max-height: 28vh; padding: 14px; }
 }
 
 @media (max-width: 400px) {
-    .paper {
-        padding: 25px 18px 30px 32px;
-    }
+    .paper { padding: 25px 18px 30px 32px; }
+    .pictures img { height: 155px; }
+    #message { font-size: 11px; }
+    .album-grid img { height: 155px; border-width: 6px; }
+    .album-grid { gap: 9px; }
+    .album-nav button { padding: 8px 12px; font-size: 11px; }
+}
 
-    .pictures img {
-        height: 155px;
-    }
-
-    #message {
-        font-size: 11px;
-    }
-
-    .album-grid img {
-        height: 155px;
-        border-width: 6px;
-    }
-
-    .album-grid {
-        gap: 9px;
-    }
-
-    .album-nav button {
-        padding: 8px 12px;
-        font-size: 11px;
-    }
+.watermark {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 200;
+    color: #e48ca9;
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    font-weight: normal;
+    letter-spacing: normal;
+    line-height: normal;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0.9;
 }
 </style>
 </head>
 
 <body>
-
-<!-- HEART BACKGROUND -->
 <div id="heartBackground"></div>
 
-<!-- MUSIC -->
 <audio id="sparksMusic" preload="auto">
     <source src="Sparks.mp3" type="audio/mpeg">
 </audio>
@@ -975,13 +679,9 @@ button:disabled:hover {
     <source src="the-girl-with-a-tattoo.mp3" type="audio/mpeg">
 </audio>
 
-<!-- INTRO -->
-
 <div id="intro">
-
     <h1>Digital Journal</h1>
     <p>To my favorite person</p>
-
     <div class="buttons">
         <button onclick="openLetter()">Open</button>
         <button onclick="dontOpen()">No</button>
@@ -994,14 +694,11 @@ button:disabled:hover {
         <button onclick="goBack()">Go Back</button>
     </div>
 
+    <a class="intro-message-link" href="/messages/">Leave a message</a>
 </div>
 
-<!-- LETTER & SIDE PIXEL SPOTIFY + BUTTONS -->
-
 <div class="letter-stage">
-
     <div class="paper" id="paper">
-
         <div class="holes">
             <span></span><span></span><span></span>
             <span></span><span></span><span></span>
@@ -1009,25 +706,16 @@ button:disabled:hover {
             <span></span><span></span><span></span>
             <span></span><span></span>
         </div>
-
         <div class="pictures">
             <img src="IMG_6492.jpeg" alt="Our first picture">
             <img src="IMG_6494.jpeg" alt="Our second picture">
         </div>
-
-        <div class="picture-caption">
-            US, TOGETHER AFTER SIMBA ♡
-        </div>
-
+        <div class="picture-caption">US, TOGETHER AFTER SIMBA ♡</div>
         <div id="message"></div>
-
         <div class="signature">♡</div>
-
     </div>
 
     <div class="side-column" id="sideColumn">
-
-        <!-- PIXELATED SPOTIFY NOW PLAYING CARD -->
         <div class="spotify-card" id="spotifyCard">
             <div class="spotify-cover-wrap">
                 <img id="spotifyCover" src="sparks cover.jpg" alt="Now playing cover">
@@ -1046,88 +734,66 @@ button:disabled:hover {
                 <button class="spotify-icon-btn" id="spotifyNextBtn" title="Next" onclick="nextSpotifyTrack()">▶|</button>
                 <button class="spotify-icon-btn active-mode" id="spotifyLoopBtn" title="Loop" onclick="toggleSpotifyLoop()">↻</button>
             </div>
+
+            <div class="spotify-lyrics-panel" id="spotifyLyricsPanel">
+                <div class="spotify-lyrics-header" id="spotifyLyricsHeader">♫ Sparks ♡</div>
+                <div class="spotify-lyrics-lines" id="spotifyLyricsLines"></div>
+            </div>
         </div>
 
-        <!-- MODERN PIXELIZED SIDE BUTTONS -->
         <div class="letter-side-buttons">
             <button class="pixel-modern-btn album-btn" onclick="openAlbum()">Every view is better with you in the frame.</button>
             <button class="pixel-modern-btn fav-view-btn" onclick="openFavView()">My favorite view</button>
-            <button class="pixel-modern-btn sons-btn" onclick="openSons()"> Family </button>
+            <button class="pixel-modern-btn sons-btn" onclick="openSons()">Family</button>
+            <a class="pixel-modern-btn side-message-link" href="/messages/">Leave a message</a>
         </div>
-
     </div>
-
 </div>
 
-<!-- PHOTO ALBUM -->
-
 <div id="album">
-
     <div class="album-book">
-
         <div class="album-title">My whole world through my lens, and the two of us together ♡</div>
-
         <div class="album-grid" id="albumGrid"></div>
-
         <div class="album-nav">
             <button id="prevBtn" onclick="prevPage()">‹ Back</button>
             <button id="nextBtn" onclick="nextPage()">Next ›</button>
         </div>
-
     </div>
-
     <button class="album-close" onclick="closeAlbum()">Close</button>
-
 </div>
 
-<!-- OUR FAMILY (CAPPY & ICE) MODAL -->
-
 <div id="sonsModal">
-
     <div class="sons-book">
         <div class="sons-title album-title">Sleeping buddies♡</div>
-
         <div class="sons-content">
             <img id="sonImage" src="" alt="Cappy and Ice" onclick="openFullSonPhoto()">
             <div id="sonName" class="sons-name"></div>
         </div>
-
         <div class="album-nav">
             <button id="sonPrevBtn" onclick="prevSonPage()">‹ Back</button>
             <button id="sonNextBtn" onclick="nextSonPage()">Next ›</button>
         </div>
     </div>
-
     <button class="album-close" onclick="closeSons()">Close</button>
-
 </div>
 
-<!-- FULL-SCREEN FAVORITE VIEW SLIDESHOW WITH SIDE LYRICS -->
-
 <div id="favViewModal">
-
     <button class="fav-close-btn" onclick="closeFavView()">Close</button>
-
     <div class="fav-layout">
         <div class="fav-slide-container">
             <img id="favSlideImg" src="" alt="Favorite View Photo" onclick="openFullPhoto(this.src)">
         </div>
-
         <div class="fav-lyrics-panel" id="favLyricsPanel">
             <div class="fav-lyrics-header">♫ the girl with a tattoo ♡</div>
             <div class="fav-lyrics-lines" id="favLyricsLines"></div>
         </div>
     </div>
-
     <div class="fav-controls">
         <button onclick="prevFavSlide()">‹ Back</button>
         <button id="favPauseBtn" onclick="toggleFavSlideshow()">Pause</button>
         <button onclick="nextFavSlide()">Next ›</button>
     </div>
-
 </div>
-
-<!-- FULL-SCREEN PHOTO VIEWER -->
 
 <div id="photoViewer" onclick="closePhotoViewer()">
     <button id="closeViewer" onclick="closePhotoViewer()">×</button>
@@ -1135,17 +801,13 @@ button:disabled:hover {
 </div>
 
 <script>
-/* INFINITE PIXEL HEARTS */
-
 const heartBackground = document.getElementById("heartBackground");
 
 function createHearts() {
-    for (let i = 0; i < 65; i++) {
+    for (let index = 0; index < 65; index++) {
         const heart = document.createElement("div");
         heart.className = "pixel-heart";
-        if (Math.random() > 0.5) {
-            heart.classList.add("white");
-        }
+        if (Math.random() > 0.5) heart.classList.add("white");
         heart.style.left = Math.random() * 100 + "vw";
         heart.style.top = "-50px";
         heart.style.setProperty("--scale", (Math.random() * 0.8 + 0.4).toFixed(2));
@@ -1157,8 +819,6 @@ function createHearts() {
 }
 
 createHearts();
-
-/* ROMANTIC MESSAGE */
 
 const text = `
 I just want you to know baby that I love you so much and I am so thankful to have you in my life.
@@ -1185,8 +845,6 @@ function typeWriter() {
     }
 }
 
-/* PIXELATED SPOTIFY NOW PLAYING AUDIO MANAGER */
-
 const musicSparks = document.getElementById("sparksMusic");
 const musicAboutYou = document.getElementById("aboutYouMusic");
 const musicComingUpRoses = document.getElementById("bgMusic");
@@ -1199,6 +857,41 @@ ALL_AUDIOS.forEach(audio => {
         console.error("Audio failed to load:", src, audio.error);
     });
 });
+
+const TRACK_LYRICS = {
+    1: [
+        { time: 8, text: "My heart is yours" },
+        { time: 11.6, text: "It's you that I hold on to" },
+        { time: 18.3, text: "Yeah, that's what I do" },
+        { time: 24.79, text: "And I know I was wrong" },
+        { time: 29.0, text: "But I won't let you down" },
+        { time: 32.0, text: "Oh, yeah, I will, yeah, I will, yes, I will" },
+        { time: 42.0, text: 'I said, "Oh"' },
+        { time: 48.0, text: 'I cry, "Oh"' }
+    ],
+    2: [
+        { time: 0, text: "Do you think I have forgotten?" },
+        { time: 3.5, text: "Do you think I have forgotten?" },
+        { time: 6.0, text: "Do you think I have forgotten about you?" },
+        { time: 13.0, text: "You and I (don't let go), we're alive (don't let go)" },
+        { time: 18.0, text: "With nothing to do, I could lay and just look in your eyes" },
+        { time: 33.0, text: "Wait (don't let go), and pretend (don't let go)" },
+        { time: 40.0, text: "Hold on, and hope that we'll find our way back in the end" },
+        { time: 49.0, text: "(in the end)" }
+    ],
+    3: [
+        { time: 0, text: "There's only me and you" },
+        { time: 5.0, text: "It's only me and you" },
+        { time: 10.0, text: "La, la, la, la, la" },
+        { time: 15.0, text: "La, la, la, la, la" },
+        { time: 20.0, text: "La-da-dun, da-da, da" },
+        { time: 25.0, text: "La, la-la-la, la" },
+        { time: 30.0, text: "La-la-la-la, la" }
+    ]
+};
+
+let lastSpotifyLyricTrack = null;
+let lastSpotifyLyricIdx = -1;
 
 const TRACK_META = {
     1: {
@@ -1216,8 +909,8 @@ const TRACK_META = {
         artist: "The 1975 ♡",
         cover: "about you cover.jpg",
         fallbackCover: "IMG_6492.jpeg",
-        start: 0,
-        duration: null
+        start: 83,
+        duration: 60
     },
     3: {
         audio: musicComingUpRoses,
@@ -1225,7 +918,7 @@ const TRACK_META = {
         artist: "Now Playing ♡",
         cover: "coming up roses cover.jpg",
         fallbackCover: "IMG_6492.jpeg",
-        start: 60,
+        start: 147,
         duration: 60
     }
 };
@@ -1266,14 +959,64 @@ function getTrackWindow(meta) {
 function getActiveLyricIndex(lyrics, currentTime) {
     if (!Array.isArray(lyrics) || lyrics.length === 0) return -1;
     let activeIdx = 0;
-    for (let i = 0; i < lyrics.length; i++) {
-        if (currentTime + 0.08 >= lyrics[i].time) {
-            activeIdx = i;
+    for (let lyricIndex = 0; lyricIndex < lyrics.length; lyricIndex++) {
+        if (currentTime + 0.08 >= lyrics[lyricIndex].time) {
+            activeIdx = lyricIndex;
         } else {
             break;
         }
     }
     return activeIdx;
+}
+
+function renderSpotifyLyrics() {
+    const header = document.getElementById("spotifyLyricsHeader");
+    const panel = document.getElementById("spotifyLyricsLines");
+    const meta = TRACK_META[currentTrack];
+    const lyrics = TRACK_LYRICS[currentTrack] || [];
+    if (!header || !panel || !meta) return;
+
+    header.textContent = `♫ ${meta.title} ♡`;
+    panel.innerHTML = "";
+    lyrics.forEach(entry => {
+        const line = document.createElement("div");
+        line.className = "lyric-line";
+        line.textContent = entry.text;
+        line.addEventListener("click", () => {
+            const start = getTrackWindow(meta).start;
+            meta.audio.currentTime = start + entry.time;
+            updateSpotifyProgress();
+            syncSpotifyLyrics(true);
+            if (meta.audio.paused) {
+                meta.audio.play().then(updateSpotifyUI).catch(err => console.error("Lyrics seek play error:", err));
+            }
+        });
+        panel.appendChild(line);
+    });
+    lastSpotifyLyricTrack = currentTrack;
+    lastSpotifyLyricIdx = -1;
+    syncSpotifyLyrics(true);
+}
+
+function syncSpotifyLyrics(force = false) {
+    const meta = TRACK_META[currentTrack];
+    const lyrics = TRACK_LYRICS[currentTrack] || [];
+    const panel = document.getElementById("spotifyLyricsLines");
+    if (!meta || !panel || !lyrics.length) return;
+    if (lastSpotifyLyricTrack !== currentTrack) {
+        renderSpotifyLyrics();
+        return;
+    }
+
+    const offset = Math.max(0, meta.audio.currentTime - getTrackWindow(meta).start);
+    const activeIdx = getActiveLyricIndex(lyrics, offset);
+    if (!force && activeIdx === lastSpotifyLyricIdx) return;
+    lastSpotifyLyricIdx = activeIdx;
+
+    const lineEls = panel.querySelectorAll(".lyric-line");
+    lineEls.forEach((element, lyricIndex) => element.classList.toggle("active", lyricIndex === activeIdx));
+    const activeEl = lineEls[activeIdx];
+    if (activeEl) activeEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 function updateSpotifyUI() {
@@ -1284,6 +1027,8 @@ function updateSpotifyUI() {
     document.getElementById("spotifyArtist").textContent = meta.artist;
     coverImgEl.src = meta.cover;
     document.getElementById("spotifyPlayBtn").textContent = isPlaying ? "❚❚" : "▶";
+    if (lastSpotifyLyricTrack !== currentTrack) renderSpotifyLyrics();
+    else syncSpotifyLyrics(true);
 }
 
 function updateSpotifyProgress() {
@@ -1307,9 +1052,7 @@ function handleLoop(trackNum) {
             updateSpotifyUI();
         }
     }
-    if (currentTrack === trackNum) {
-        updateSpotifyProgress();
-    }
+    if (currentTrack === trackNum) updateSpotifyProgress();
 }
 
 function handleTrackEnded(trackNum) {
@@ -1333,6 +1076,15 @@ musicSparks.addEventListener("timeupdate", () => handleLoop(1));
 musicAboutYou.addEventListener("timeupdate", () => handleLoop(2));
 musicComingUpRoses.addEventListener("timeupdate", () => handleLoop(3));
 
+[musicSparks, musicAboutYou, musicComingUpRoses].forEach(audio => {
+    audio.addEventListener("timeupdate", () => {
+        if (audio === TRACK_META[currentTrack].audio) syncSpotifyLyrics(false);
+    });
+    audio.addEventListener("seeked", () => {
+        if (audio === TRACK_META[currentTrack].audio) syncSpotifyLyrics(true);
+    });
+});
+
 musicSparks.addEventListener("ended", () => handleTrackEnded(1));
 musicAboutYou.addEventListener("ended", () => handleTrackEnded(2));
 musicComingUpRoses.addEventListener("ended", () => handleTrackEnded(3));
@@ -1343,6 +1095,7 @@ function startSyncLoop() {
         const meta = TRACK_META[currentTrack];
         if (meta && !meta.audio.paused) {
             updateSpotifyProgress();
+            syncSpotifyLyrics(false);
         }
         if (document.getElementById("favViewModal").classList.contains("open") && !favMusic.paused) {
             syncFavLyricHighlight(false);
@@ -1366,8 +1119,8 @@ function setAudioStartTime(audio, startSeconds, onApplied) {
         try {
             const safeStart = getSafeStart(audio, target);
             audio.currentTime = safeStart;
-        } catch (e) {
-            console.warn("Could not set currentTime:", e);
+        } catch (error) {
+            console.warn("Could not set currentTime:", error);
         }
         if (typeof onApplied === "function") onApplied();
     };
@@ -1431,7 +1184,7 @@ function toggleSpotifyPlay() {
 
 function nextSpotifyTrack() {
     if (spotifyShuffleEnabled && TRACK_KEYS.length > 1) {
-        const candidates = TRACK_KEYS.filter(k => k !== currentTrack);
+        const candidates = TRACK_KEYS.filter(track => track !== currentTrack);
         const randomTrack = candidates[Math.floor(Math.random() * candidates.length)];
         playTrack(randomTrack, true);
         return;
@@ -1467,8 +1220,6 @@ function toggleSpotifyShuffle() {
     document.getElementById("spotifyShuffleBtn").classList.toggle("active-mode", spotifyShuffleEnabled);
 }
 
-/* INTRO & LETTER CONTROLS */
-
 function openLetter() {
     const intro = document.getElementById("intro");
     intro.style.opacity = "0";
@@ -1494,8 +1245,6 @@ function goBack() {
     document.querySelector("#intro .buttons").style.display = "flex";
 }
 
-/* PHOTO VIEWER */
-
 function openFullPhoto(src) {
     document.getElementById("fullPhoto").src = src;
     document.getElementById("photoViewer").classList.add("open");
@@ -1509,8 +1258,6 @@ document.querySelectorAll(".pictures img").forEach(img => {
     img.style.cursor = "pointer";
     img.addEventListener("click", () => openFullPhoto(img.src));
 });
-
-/* PHOTO ALBUM DATA & FUNCTIONS ("Every view is better with you in the frame.") */
 
 const albumImages = [
     "att.DHZSQPAzJRSKFiwBeaYdqJKxlxlI7PKXi-WUAL38QKM.jpeg",
@@ -1526,8 +1273,7 @@ const albumImages = [
     "KAPI_SF2604201051011084813.jpeg",
     "KAPI_SF2609241313218978740.jpeg",
     "KAPI_SF2609241313219313156.jpeg",
-    "temp_image_058106E0-371C-43B6-9A9C-1CC9188C4C64.jpeg",
-    
+    "temp_image_058106E0-371C-43B6-9A9C-1CC9188C4C64.jpeg"
 ];
 
 let albumPage = 0;
@@ -1555,7 +1301,6 @@ function renderAlbum() {
 
     const start = albumPage * albumPerPage;
     const pageItems = albumImages.slice(start, start + albumPerPage);
-
     pageItems.forEach((src, idx) => {
         const img = document.createElement("img");
         img.src = src;
@@ -1591,20 +1336,18 @@ function nextPage() {
     }
 }
 
-/* OUR FAMILY (CAPPY & ICE) MODAL DATA & FUNCTIONS */
-
 const sonsData = [
     { name: "Cappy ♡", img: "cappy.jpeg" },
     { name: "Ice ♡", img: "ice.jpeg" },
     { name: "Cappy & Ice ♡", img: "cappy ice.jpeg" }
 ];
+
 let sonIndex = 0;
 
 function renderSon() {
     const item = sonsData[sonIndex];
     document.getElementById("sonImage").src = item.img;
     document.getElementById("sonName").textContent = item.name;
-
     document.getElementById("sonPrevBtn").disabled = sonIndex === 0;
     document.getElementById("sonNextBtn").disabled = sonIndex === sonsData.length - 1;
 }
@@ -1637,10 +1380,7 @@ function openFullSonPhoto() {
     if (src) openFullPhoto(src);
 }
 
-/* FAVORITE VIEW PRESENTATION & LYRICS ("My favorite view") */
-
 const favSlides = [
-    
     { img: "IMG_5073.jpeg" },
     { img: "IMG_5402.jpeg" },
     { img: "IMG_5403.jpeg" },
@@ -1671,10 +1411,10 @@ const favSlides = [
 ];
 
 const favLyrics = [
- { time: 0.48, text: "Those innocent eyes" },
+    { time: 0.48, text: "Those innocent eyes" },
     { time: 8.79, text: "That smile on your face makes it easy to trust you" },
     { time: 17, text: "If they only knew" },
-    { time: 26, text: "The girl with the tattoo, Like I do " },
+    { time: 26, text: "The girl with the tattoo" },
     { time: 31, text: "Like I do" },
     { time: 37, text: "Doing what you're doing, just to get you where you're going" },
     { time: 40, text: "Yeah, I see it, baby" },
@@ -1685,8 +1425,9 @@ const favLyrics = [
     { time: 68, text: "But I knew" },
     { time: 76, text: "The girl with the tattoo, yeah" },
     { time: 85, text: "Oh yeah, I knew" },
-    { time: 93, text: "The girl with the tattoo, I used to know" },
-]
+    { time: 93, text: "The girl with the tattoo, I used to know" }
+];
+
 let favIndex = 0;
 let favTimer = null;
 let favPlaying = true;
@@ -1717,8 +1458,8 @@ function syncFavLyricHighlight(force = false) {
     lastFavLyricIdx = activeIdx;
 
     const lineEls = panel.querySelectorAll(".lyric-line");
-    lineEls.forEach((el, i) => {
-        el.classList.toggle("active", i === activeIdx);
+    lineEls.forEach((element, lyricIndex) => {
+        element.classList.toggle("active", lyricIndex === activeIdx);
     });
 
     const activeEl = lineEls[activeIdx];
@@ -1732,13 +1473,13 @@ function renderFavLyrics() {
     panel.innerHTML = "";
     lastFavLyricIdx = -1;
 
-    favLyrics.forEach((entry, i) => {
+    favLyrics.forEach((entry, lyricIndex) => {
         const div = document.createElement("div");
         div.className = "lyric-line";
         div.textContent = entry.text;
         div.onclick = () => {
             favMusic.currentTime = entry.time;
-            favIndex = i % favSlides.length;
+            favIndex = lyricIndex % favSlides.length;
             renderFavSlide();
             syncFavLyricHighlight(true);
         };
@@ -1814,5 +1555,6 @@ function toggleFavSlideshow() {
 updateSpotifyUI();
 </script>
 
+<div class="watermark" aria-label="Made with Gabe's love">Made with Gabe's love</div>
 </body>
 </html>
