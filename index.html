@@ -229,7 +229,7 @@ button:disabled:hover {
 .side-column {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 16px;
     width: 248px;
     opacity: 0;
     transition: opacity 1.5s ease;
@@ -271,7 +271,7 @@ button:disabled:hover {
     overflow: hidden;
     border: 3px solid #f2a5bd;
     outline: 2px solid #23151a;
-    margin-bottom: 11px;
+    margin-bottom: 10px;
     background: #ffeef3;
 }
 
@@ -315,7 +315,7 @@ button:disabled:hover {
     border: 2px solid #23151a;
     border-radius: 0;
     cursor: pointer;
-    margin-bottom: 11px;
+    margin-bottom: 10px;
 }
 
 .spotify-progress-fill {
@@ -538,7 +538,7 @@ button:disabled:hover {
 .letter-side-buttons {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
     width: 100%;
     z-index: 5;
 }
@@ -548,8 +548,8 @@ button:disabled:hover {
     align-items: center;
     justify-content: center;
     width: 100%;
-    min-height: 50px;
-    padding: 10px 14px;
+    min-height: 48px;
+    padding: 9px 14px;
     font-size: 11.5px;
     line-height: 1.4;
     text-align: center;
@@ -646,7 +646,7 @@ button:disabled:hover {
     padding: 9px 22px;
 }
 
-/* OUR SONS MODAL */
+/* OUR FAMILY (CAPPY & ICE) MODAL */
 
 #sonsModal {
     position: fixed;
@@ -764,6 +764,7 @@ button:disabled:hover {
         3px 3px 0 #d77d9d,
         0 8px 25px #e8b5c4;
     transition: opacity 0.5s ease-in-out;
+    cursor: pointer;
 }
 
 .fav-lyrics-panel {
@@ -978,7 +979,7 @@ button:disabled:hover {
 
 <div id="intro">
 
-    <h1> Digital Journal </h1>
+    <h1>for you again my babyy ♡</h1>
     <p>My favorite person</p>
 
     <div class="buttons">
@@ -1079,7 +1080,7 @@ button:disabled:hover {
 
 </div>
 
-<!-- OUR SONS MODAL -->
+<!-- OUR FAMILY (CAPPY & ICE) MODAL -->
 
 <div id="sonsModal">
 
@@ -1087,7 +1088,7 @@ button:disabled:hover {
         <div class="sons-title album-title">Sleeping buddies♡</div>
 
         <div class="sons-content">
-            <img id="sonImage" src="" alt="Son photo" onclick="openFullSonPhoto()">
+            <img id="sonImage" src="" alt="Cappy and Ice" onclick="openFullSonPhoto()">
             <div id="sonName" class="sons-name"></div>
         </div>
 
@@ -1109,7 +1110,7 @@ button:disabled:hover {
 
     <div class="fav-layout">
         <div class="fav-slide-container">
-            <img id="favSlideImg" src="" alt="Favorite View Photo">
+            <img id="favSlideImg" src="" alt="Favorite View Photo" onclick="openFullPhoto(this.src)">
         </div>
 
         <div class="fav-lyrics-panel" id="favLyricsPanel">
@@ -1233,6 +1234,7 @@ const TRACK_KEYS = Object.keys(TRACK_META).map(Number);
 let currentTrack = 1;
 let spotifyLoopEnabled = true;
 let spotifyShuffleEnabled = false;
+let syncRafId = null;
 
 const coverImgEl = document.getElementById("spotifyCover");
 coverImgEl.addEventListener("error", () => {
@@ -1259,6 +1261,19 @@ function getTrackWindow(meta) {
     );
     const duration = Math.max(1, rawDuration);
     return { start, duration };
+}
+
+function getActiveLyricIndex(lyrics, currentTime) {
+    if (!Array.isArray(lyrics) || lyrics.length === 0) return -1;
+    let activeIdx = 0;
+    for (let i = 0; i < lyrics.length; i++) {
+        if (currentTime + 0.08 >= lyrics[i].time) {
+            activeIdx = i;
+        } else {
+            break;
+        }
+    }
+    return activeIdx;
 }
 
 function updateSpotifyUI() {
@@ -1322,31 +1337,39 @@ musicSparks.addEventListener("ended", () => handleTrackEnded(1));
 musicAboutYou.addEventListener("ended", () => handleTrackEnded(2));
 musicComingUpRoses.addEventListener("ended", () => handleTrackEnded(3));
 
+function startSyncLoop() {
+    if (syncRafId !== null) return;
+    const step = () => {
+        const meta = TRACK_META[currentTrack];
+        if (meta && !meta.audio.paused) {
+            updateSpotifyProgress();
+        }
+        if (document.getElementById("favViewModal").classList.contains("open") && !favMusic.paused) {
+            syncFavLyricHighlight(false);
+        }
+        syncRafId = requestAnimationFrame(step);
+    };
+    syncRafId = requestAnimationFrame(step);
+}
+
+startSyncLoop();
+
 function pauseAllLetterTracks() {
     musicSparks.pause();
     musicAboutYou.pause();
     musicComingUpRoses.pause();
 }
 
-function setAudioStartTime(audio, startSeconds) {
-    if (!startSeconds || startSeconds <= 0) {
-        try {
-            if (audio.readyState >= 1) {
-                audio.currentTime = 0;
-            }
-        } catch (e) {}
-        return;
-    }
-
+function setAudioStartTime(audio, startSeconds, onApplied) {
+    const target = Math.max(0, startSeconds || 0);
     const applyTime = () => {
         try {
-            const safeStart = getSafeStart(audio, startSeconds);
-            if (Math.abs(audio.currentTime - safeStart) > 0.25) {
-                audio.currentTime = safeStart;
-            }
+            const safeStart = getSafeStart(audio, target);
+            audio.currentTime = safeStart;
         } catch (e) {
             console.warn("Could not set currentTime:", e);
         }
+        if (typeof onApplied === "function") onApplied();
     };
 
     if (audio.readyState >= 1) {
@@ -1364,16 +1387,17 @@ function playTrack(trackNumber, shouldPlay = true) {
     const start = getSafeStart(meta.audio, meta.start || 0);
 
     meta.audio.volume = 0.3;
-    setAudioStartTime(meta.audio, start);
-
     updateSpotifyUI();
-    updateSpotifyProgress();
+
+    setAudioStartTime(meta.audio, start, () => {
+        updateSpotifyProgress();
+    });
 
     if (shouldPlay) {
         meta.audio.play()
             .then(() => {
-                setAudioStartTime(meta.audio, start);
                 updateSpotifyUI();
+                updateSpotifyProgress();
             })
             .catch(err => {
                 console.error("Music error on track", trackNumber, meta.title, err);
@@ -1388,7 +1412,9 @@ function toggleSpotifyPlay() {
 
     if (meta.audio.paused) {
         if (meta.audio.currentTime < start || (meta.duration !== null && meta.audio.currentTime >= start + duration)) {
-            setAudioStartTime(meta.audio, start);
+            setAudioStartTime(meta.audio, start, () => {
+                updateSpotifyProgress();
+            });
         }
         meta.audio.volume = 0.3;
         meta.audio.play()
@@ -1484,9 +1510,66 @@ document.querySelectorAll(".pictures img").forEach(img => {
     img.addEventListener("click", () => openFullPhoto(img.src));
 });
 
-/* ALBUM, SONS & FAVORITE VIEW PLACEHOLDERS */
+/* PHOTO ALBUM DATA & FUNCTIONS ("Every view is better with you in the frame.") */
+
+const albumImages = [
+    "att.DHZSQPAzJRSKFiwBeaYdqJKxlxlI7PKXi-WUAL38QKM.jpeg",
+    "IMG_1639.jpeg",
+    "IMG_2230.jpeg",
+    "IMG_2488.jpeg",
+    "IMG_2910 (1).jpeg",
+    "IMG_4434.jpeg",
+    "IMG_5755.jpeg",
+    "IMG_5963.jpeg",
+    "IMG_6723.jpeg",
+    "KAPI_SF2604131303305987809.jpeg",
+    "KAPI_SF2604201051011084813.jpeg",
+    "KAPI_SF2609241313218978740.jpeg",
+    "KAPI_SF2609241313219313156.jpeg",
+    "temp_image_058106E0-371C-43B6-9A9C-1CC9188C4C64.jpeg",
+    
+];
+
+let albumPage = 0;
+const albumPerPage = 6;
+
+function addAlbumPhotos(newFiles) {
+    if (!Array.isArray(newFiles)) return;
+    let added = false;
+    newFiles.forEach(file => {
+        if (file && !albumImages.includes(file)) {
+            albumImages.push(file);
+            added = true;
+        }
+    });
+    if (added && document.getElementById("album").classList.contains("open")) {
+        renderAlbum();
+    }
+}
+
+function renderAlbum() {
+    const grid = document.getElementById("albumGrid");
+    grid.innerHTML = "";
+    const maxPage = Math.max(0, Math.ceil(albumImages.length / albumPerPage) - 1);
+    if (albumPage > maxPage) albumPage = maxPage;
+
+    const start = albumPage * albumPerPage;
+    const pageItems = albumImages.slice(start, start + albumPerPage);
+
+    pageItems.forEach((src, idx) => {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = `Album photo ${start + idx + 1}`;
+        img.onclick = () => openFullPhoto(src);
+        grid.appendChild(img);
+    });
+
+    document.getElementById("prevBtn").disabled = albumPage === 0;
+    document.getElementById("nextBtn").disabled = start + albumPerPage >= albumImages.length;
+}
 
 function openAlbum() {
+    renderAlbum();
     document.getElementById("album").classList.add("open");
 }
 
@@ -1494,10 +1577,40 @@ function closeAlbum() {
     document.getElementById("album").classList.remove("open");
 }
 
-function prevPage() {}
-function nextPage() {}
+function prevPage() {
+    if (albumPage > 0) {
+        albumPage--;
+        renderAlbum();
+    }
+}
+
+function nextPage() {
+    if ((albumPage + 1) * albumPerPage < albumImages.length) {
+        albumPage++;
+        renderAlbum();
+    }
+}
+
+/* OUR FAMILY (CAPPY & ICE) MODAL DATA & FUNCTIONS */
+
+const sonsData = [
+    { name: "Cappy ♡", img: "cappy.jpeg" },
+    { name: "Ice ♡", img: "ice.jpeg" },
+    { name: "Cappy & Ice ♡", img: "cappy ice.jpeg" }
+];
+let sonIndex = 0;
+
+function renderSon() {
+    const item = sonsData[sonIndex];
+    document.getElementById("sonImage").src = item.img;
+    document.getElementById("sonName").textContent = item.name;
+
+    document.getElementById("sonPrevBtn").disabled = sonIndex === 0;
+    document.getElementById("sonNextBtn").disabled = sonIndex === sonsData.length - 1;
+}
 
 function openSons() {
+    renderSon();
     document.getElementById("sonsModal").classList.add("open");
 }
 
@@ -1505,29 +1618,200 @@ function closeSons() {
     document.getElementById("sonsModal").classList.remove("open");
 }
 
-function prevSonPage() {}
-function nextSonPage() {}
+function prevSonPage() {
+    if (sonIndex > 0) {
+        sonIndex--;
+        renderSon();
+    }
+}
+
+function nextSonPage() {
+    if (sonIndex < sonsData.length - 1) {
+        sonIndex++;
+        renderSon();
+    }
+}
+
 function openFullSonPhoto() {
     const src = document.getElementById("sonImage").getAttribute("src");
     if (src) openFullPhoto(src);
+}
+
+/* FAVORITE VIEW PRESENTATION & LYRICS ("My favorite view") */
+
+const favSlides = [
+    
+    { img: "IMG_5073.jpeg" },
+    { img: "IMG_5402.jpeg" },
+    { img: "IMG_5403.jpeg" },
+    { img: "IMG_5404.jpeg" },
+    { img: "IMG_5408.jpeg" },
+    { img: "IMG_5744.jpeg" },
+    { img: "IMG_6393.jpeg" },
+    { img: "IMG_6407.jpeg" },
+    { img: "IMG_6427.jpeg" },
+    { img: "IMG_6429.jpeg" },
+    { img: "IMG_6582.jpeg" },
+    { img: "IMG_6778.jpeg" },
+    { img: "IMG_6881.jpeg" },
+    { img: "IMG_6958.jpeg" },
+    { img: "IMG_7236.jpeg" },
+    { img: "IMG_7237.jpeg" },
+    { img: "IMG_8770.jpeg" },
+    { img: "IMG_8780.jpeg" },
+    { img: "IMG_8781.jpeg" },
+    { img: "IMG_8885.jpeg" },
+    { img: "IMG_9638.jpeg" },
+    { img: "KAPI_SF2603240958118024900.jpeg" },
+    { img: "KAPI_SF2606301506241624964.jpeg" },
+    { img: "KAPI_SF2606301518112337706.jpeg" },
+    { img: "KAPI_SF2606301518123594388.jpeg" },
+    { img: "KAPI_SF2606301518141706153.jpeg" },
+    { img: "KAPI_SF2609190907243449467.jpeg" }
+];
+
+const favLyrics = [
+ { time: 0.48, text: "Those innocent eyes" },
+    { time: 8.79, text: "That smile on your face makes it easy to trust you" },
+    { time: 17, text: "If they only knew" },
+    { time: 26, text: "The girl with the tattoo, Like I do " },
+    { time: 31, text: "Like I do" },
+    { time: 37, text: "Doing what you're doing, just to get you where you're going" },
+    { time: 40, text: "Yeah, I see it, baby" },
+    { time: 43.81, text: "Just don't lose yourself along the way, no" },
+    { time: 52.82, text: "Cause you're doing what you're doing" },
+    { time: 55, text: "Just to get you where you're goin' and I see it, baby" },
+    { time: 62, text: "Ain't too many others gon' ask you to say, i do" },
+    { time: 68, text: "But I knew" },
+    { time: 76, text: "The girl with the tattoo, yeah" },
+    { time: 85, text: "Oh yeah, I knew" },
+    { time: 93, text: "The girl with the tattoo, I used to know" },
+]
+let favIndex = 0;
+let favTimer = null;
+let favPlaying = true;
+let lastFavLyricIdx = -1;
+
+function addFavPhotos(newFiles) {
+    if (!Array.isArray(newFiles)) return;
+    const existing = new Set(favSlides.map(item => item.img));
+    let added = false;
+    newFiles.forEach(file => {
+        if (file && !existing.has(file)) {
+            existing.add(file);
+            favSlides.push({ img: file });
+            added = true;
+        }
+    });
+    if (added && document.getElementById("favViewModal").classList.contains("open")) {
+        renderFavSlide();
+    }
+}
+
+function syncFavLyricHighlight(force = false) {
+    const panel = document.getElementById("favLyricsLines");
+    if (!favLyrics.length) return;
+
+    const activeIdx = getActiveLyricIndex(favLyrics, favMusic.currentTime);
+    if (!force && activeIdx === lastFavLyricIdx) return;
+    lastFavLyricIdx = activeIdx;
+
+    const lineEls = panel.querySelectorAll(".lyric-line");
+    lineEls.forEach((el, i) => {
+        el.classList.toggle("active", i === activeIdx);
+    });
+
+    const activeEl = lineEls[activeIdx];
+    if (activeEl) {
+        activeEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+}
+
+function renderFavLyrics() {
+    const panel = document.getElementById("favLyricsLines");
+    panel.innerHTML = "";
+    lastFavLyricIdx = -1;
+
+    favLyrics.forEach((entry, i) => {
+        const div = document.createElement("div");
+        div.className = "lyric-line";
+        div.textContent = entry.text;
+        div.onclick = () => {
+            favMusic.currentTime = entry.time;
+            favIndex = i % favSlides.length;
+            renderFavSlide();
+            syncFavLyricHighlight(true);
+        };
+        panel.appendChild(div);
+    });
+
+    syncFavLyricHighlight(true);
+}
+
+favMusic.addEventListener("timeupdate", () => {
+    if (document.getElementById("favViewModal").classList.contains("open")) {
+        syncFavLyricHighlight(false);
+    }
+});
+
+function renderFavSlide() {
+    const imgEl = document.getElementById("favSlideImg");
+    imgEl.style.opacity = "0.2";
+    setTimeout(() => {
+        imgEl.src = favSlides[favIndex % favSlides.length].img;
+        imgEl.style.opacity = "1";
+    }, 200);
+    renderFavLyrics();
 }
 
 function openFavView() {
     pauseAllLetterTracks();
     updateSpotifyUI();
     document.getElementById("favViewModal").classList.add("open");
+    favIndex = 0;
+    renderFavSlide();
+
     favMusic.volume = 0.3;
+    setAudioStartTime(favMusic, 0, () => {
+        syncFavLyricHighlight(true);
+    });
     favMusic.play().catch(err => console.error("Fav music error:", err));
+
+    favPlaying = true;
+    document.getElementById("favPauseBtn").textContent = "Pause";
+    clearInterval(favTimer);
+    favTimer = setInterval(nextFavSlide, 4000);
 }
 
 function closeFavView() {
     favMusic.pause();
+    clearInterval(favTimer);
     document.getElementById("favViewModal").classList.remove("open");
 }
 
-function prevFavSlide() {}
-function nextFavSlide() {}
-function toggleFavSlideshow() {}
+function prevFavSlide() {
+    favIndex = (favIndex - 1 + favSlides.length) % favSlides.length;
+    renderFavSlide();
+}
+
+function nextFavSlide() {
+    favIndex = (favIndex + 1) % favSlides.length;
+    renderFavSlide();
+}
+
+function toggleFavSlideshow() {
+    favPlaying = !favPlaying;
+    const btn = document.getElementById("favPauseBtn");
+    if (favPlaying) {
+        btn.textContent = "Pause";
+        favTimer = setInterval(nextFavSlide, 4000);
+    } else {
+        btn.textContent = "Play";
+        clearInterval(favTimer);
+    }
+}
+
+updateSpotifyUI();
 </script>
 
 </body>
