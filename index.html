@@ -660,6 +660,111 @@ button:disabled:hover { background: #fff0f4; color: #c66d8d; }
     pointer-events: none;
     opacity: 0.9;
 }
+
+/* Leave-a-message section — built into this same HTML page */
+#messageBookModal {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(255, 240, 245, 0.96);
+    backdrop-filter: blur(5px);
+}
+#messageBookModal.open { display: flex; }
+.message-book {
+    position: relative;
+    width: min(94vw, 620px);
+    max-height: 86vh;
+    overflow-y: auto;
+    padding: clamp(20px, 5vw, 36px);
+    color: #593543;
+    background: #fffaf9;
+    border: 3px solid #d686a0;
+    box-shadow: 6px 6px 0 #e8abc0;
+    scrollbar-width: thin;
+    scrollbar-color: #e9a1b9 #fff0f4;
+}
+.message-book::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 2px dashed #f1bfd0;
+    pointer-events: none;
+}
+.message-book > * { position: relative; z-index: 1; }
+.message-book-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 15px;
+    margin-bottom: 18px;
+    border-bottom: 1px dashed #dc9bb0;
+}
+.message-eyebrow {
+    color: #8f3d58;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.message-book h2 {
+    margin-top: 5px;
+    color: #6f344c;
+    font: normal clamp(25px, 6vw, 36px)/1.1 Georgia, serif;
+}
+.message-book-intro { margin-bottom: 18px; font-size: 13px; }
+.message-form { display: grid; gap: 13px; }
+.message-field { display: grid; gap: 5px; font-size: 13px; font-weight: bold; }
+.message-field input, .message-field textarea {
+    width: 100%;
+    padding: 11px 12px;
+    color: #593543;
+    background: #fff;
+    border: 1px solid #dc9bb0;
+    outline: none;
+    font: 13px/1.5 "Courier New", monospace;
+}
+.message-field input:focus, .message-field textarea:focus {
+    border-color: #c66d8d;
+    box-shadow: 0 0 0 3px #fce4ec;
+}
+.message-field textarea { min-height: 110px; resize: vertical; }
+.message-form-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.message-form-actions button, .message-book-head button {
+    padding: 9px 15px;
+    font-size: 12px;
+}
+#messageStatus { min-height: 20px; color: #8f3d58; font-size: 12px; }
+.saved-messages {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px dashed #dc9bb0;
+}
+.saved-messages h3 {
+    margin-bottom: 10px;
+    color: #8f3d58;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+.saved-message {
+    margin: 9px 0;
+    padding: 11px;
+    background: #fff0f4;
+    border-left: 3px solid #d686a0;
+    overflow-wrap: anywhere;
+}
+.saved-message strong { display: block; margin-bottom: 4px; font-size: 12px; }
+.saved-message p { white-space: pre-wrap; font-size: 12px; }
+.message-privacy { margin-top: 12px; color: #987481; font-size: 10px; line-height: 1.5; }
+@media (max-width: 480px) {
+    #messageBookModal { padding: 10px; }
+    .message-book { max-height: 90vh; }
+}
+
 </style>
 </head>
 
@@ -694,7 +799,7 @@ button:disabled:hover { background: #fff0f4; color: #c66d8d; }
         <button onclick="goBack()">Go Back</button>
     </div>
 
-    <a class="intro-message-link" href="/messages/">Leave a message</a>
+    <a class="intro-message-link" href="#leaveMessage" onclick="openMessageBook(event)">Leave a message</a>
 </div>
 
 <div class="letter-stage">
@@ -745,7 +850,7 @@ button:disabled:hover { background: #fff0f4; color: #c66d8d; }
             <button class="pixel-modern-btn album-btn" onclick="openAlbum()">Every view is better with you in the frame.</button>
             <button class="pixel-modern-btn fav-view-btn" onclick="openFavView()">My favorite view</button>
             <button class="pixel-modern-btn sons-btn" onclick="openSons()">Family</button>
-            <a class="pixel-modern-btn side-message-link" href="/messages/">Leave a message</a>
+            <a class="pixel-modern-btn side-message-link" href="#leaveMessage" onclick="openMessageBook(event)">Leave a message</a>
         </div>
     </div>
 </div>
@@ -792,6 +897,48 @@ button:disabled:hover { background: #fff0f4; color: #c66d8d; }
         <button onclick="prevFavSlide()">‹ Back</button>
         <button id="favPauseBtn" onclick="toggleFavSlideshow()">Pause</button>
         <button onclick="nextFavSlide()">Next ›</button>
+    </div>
+</div>
+
+
+<div id="messageBookModal" role="dialog" aria-modal="true" aria-labelledby="messageBookTitle">
+    <div class="message-book">
+        <div class="message-book-head">
+            <div>
+                <p class="message-eyebrow">A little note for Gabe</p>
+                <h2 id="messageBookTitle">Leave a message ♡</h2>
+            </div>
+            <button type="button" onclick="closeMessageBook()" aria-label="Close message book">× Close</button>
+        </div>
+
+        <p class="message-book-intro">
+            Leave a little note, a memory, or anything you'd like to say. Every message means a lot. ♡
+        </p>
+
+        <form class="message-form" id="visitorMessageForm">
+            <label class="message-field">
+                Your name
+                <input id="visitorName" name="name" type="text" maxlength="40" placeholder="Your name..." required>
+            </label>
+            <label class="message-field">
+                Your message
+                <textarea id="visitorMessage" name="message" maxlength="1000" placeholder="Write something here..." required></textarea>
+            </label>
+            <div class="message-form-actions">
+                <button class="pixel-modern-btn" type="submit">Send message ♡</button>
+                <button type="button" onclick="closeMessageBook()">Maybe later</button>
+            </div>
+            <p id="messageStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="saved-messages">
+            <h3>Little notes left here ♡</h3>
+            <div id="savedMessagesList"></div>
+        </div>
+        <p class="message-privacy">
+            Note: Messages are saved only in this browser on this device. To collect messages from other
+            visitors or see them on another device, this page needs an online form service or a server.
+        </p>
     </div>
 </div>
 
@@ -1551,6 +1698,93 @@ function toggleFavSlideshow() {
         clearInterval(favTimer);
     }
 }
+
+
+// Built-in message book. Entries are stored in this browser only.
+const MESSAGE_STORAGE_KEY = "gabeDigitalJournalMessages";
+
+function openMessageBook(event) {
+    if (event) event.preventDefault();
+    document.getElementById("messageBookModal").classList.add("open");
+    renderSavedMessages();
+}
+
+function closeMessageBook() {
+    document.getElementById("messageBookModal").classList.remove("open");
+}
+
+function getSavedMessages() {
+    try {
+        const parsed = JSON.parse(localStorage.getItem(MESSAGE_STORAGE_KEY) || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+    } catch (error) {
+        console.warn("Could not read saved messages:", error);
+        return [];
+    }
+}
+
+function renderSavedMessages() {
+    const list = document.getElementById("savedMessagesList");
+    const messages = getSavedMessages();
+    list.innerHTML = "";
+
+    if (!messages.length) {
+        const empty = document.createElement("p");
+        empty.textContent = "No messages yet. Be the first to leave a little note! ♡";
+        empty.style.fontSize = "12px";
+        list.appendChild(empty);
+        return;
+    }
+
+    messages.slice().reverse().forEach(item => {
+        const card = document.createElement("div");
+        card.className = "saved-message";
+
+        const name = document.createElement("strong");
+        name.textContent = item.name || "Someone";
+        const body = document.createElement("p");
+        body.textContent = item.message || "";
+
+        card.append(name, body);
+        list.appendChild(card);
+    });
+}
+
+document.getElementById("visitorMessageForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const nameInput = document.getElementById("visitorName");
+    const messageInput = document.getElementById("visitorMessage");
+    const status = document.getElementById("messageStatus");
+    const name = nameInput.value.trim();
+    const message = messageInput.value.trim();
+
+    if (!name || !message) {
+        status.textContent = "Please enter your name and a message. ♡";
+        return;
+    }
+
+    try {
+        const messages = getSavedMessages();
+        messages.push({ name, message, createdAt: new Date().toISOString() });
+        localStorage.setItem(MESSAGE_STORAGE_KEY, JSON.stringify(messages));
+        this.reset();
+        status.textContent = "Your message has been saved in this browser. Thank you! ♡";
+        renderSavedMessages();
+    } catch (error) {
+        status.textContent = "This browser couldn't save the message. Please check its storage settings.";
+        console.error("Could not save message:", error);
+    }
+});
+
+document.getElementById("messageBookModal").addEventListener("click", function(event) {
+    if (event.target === this) closeMessageBook();
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") closeMessageBook();
+});
+
 
 updateSpotifyUI();
 </script>
